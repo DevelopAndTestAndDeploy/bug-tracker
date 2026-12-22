@@ -40,3 +40,8 @@ frontend.pid
 
 # Node modules in tests directory
 /tests/node_modules/
+
+        ../ntuser.dat.LOG2
+        ../ntuser.ini
+        ../playwright-api-testing/
+        ../spanish-word-flip-flash/
