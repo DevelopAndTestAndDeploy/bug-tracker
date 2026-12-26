@@ -42,6 +42,14 @@ jobs:
                   npm ci
                   npm test
 
+            - name: Upload Test Results
+              uses: dorny/test-reporter@v1
+              if: always()
+              with:
+                    name: Frontend Unit Tests
+                    path: ./bugtracker-frontend/test-results.xml
+                    reporter: jest-junit
+
            
 
             
