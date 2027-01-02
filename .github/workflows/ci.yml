@@ -5,7 +5,11 @@ on:
         branches:
             - main
     workflow_dispatch:
-        
+
+permissions:
+    contents: read
+    checks: write
+
 jobs:
     unit-tests-backend:
         runs-on: ubuntu-latest
@@ -32,10 +36,9 @@ jobs:
               with:
                 name: Backend Unit Tests
                 path: ./bugtracker-backend/testresults.xml
-                reporter: jest-junit
+                reporter: java-junit
 
     unit-tests-frontend:
-        needs: unit-tests-backend
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v4
