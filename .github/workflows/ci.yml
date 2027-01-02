@@ -18,10 +18,21 @@ jobs:
                 go-version: "1.21"
                 cache-dependency-path: ./bugtracker-backend/go.sum
 
+            - name: Install go-junit-report
+              run: go install github.com/jstemmer/go-junit-report/v2@latest
+
             - name: Execute backend unit tests
               working-directory: ./bugtracker-backend
               run: |
-                  go test -v ./...
+                go test -v -coverprofile coverage.out -covermode atomic ./... 2>&1 | go-junit-report -set-exit-code > testresults.xml
+
+            - name: Upload Backend Test Results
+              uses: dorny/test-reporter@v1
+              if: always()
+              with:
+                name: Backend Unit Tests
+                path: ./bugtracker-backend/testresults.xml
+                reporter: jest-junit
 
     unit-tests-frontend:
         needs: unit-tests-backend
