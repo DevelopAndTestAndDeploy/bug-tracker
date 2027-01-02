@@ -39,6 +39,10 @@ jobs:
                 path: ./bugtracker-backend/testresults.xml
                 reporter: java-junit
 
+            - name: Add Backend Test Results to Actions Summary
+              if: always()
+              run: python .github/scripts/write-junit-summary.py bugtracker-backend/testresults.xml "Backend Unit Tests"
+
             - name: Upload Backend JUnit XML
               uses: actions/upload-artifact@v4
               if: always()
@@ -71,6 +75,10 @@ jobs:
                     name: Frontend Unit Tests
                     path: ./bugtracker-frontend/test-results.xml
                     reporter: jest-junit
+
+            - name: Add Frontend Test Results to Actions Summary
+              if: always()
+              run: python .github/scripts/write-junit-summary.py bugtracker-frontend/test-results.xml "Frontend Unit Tests"
 
             - name: Upload Frontend JUnit XML
               uses: actions/upload-artifact@v4
