@@ -8,6 +8,7 @@ on:
 
 permissions:
     contents: read
+    actions: read
     checks: write
 
 jobs:
@@ -38,6 +39,13 @@ jobs:
                 path: ./bugtracker-backend/testresults.xml
                 reporter: java-junit
 
+            - name: Upload Backend JUnit XML
+              uses: actions/upload-artifact@v4
+              if: always()
+              with:
+                name: backend-unit-test-report
+                path: ./bugtracker-backend/testresults.xml
+
     unit-tests-frontend:
         runs-on: ubuntu-latest
         steps:
@@ -64,6 +72,11 @@ jobs:
                     path: ./bugtracker-frontend/test-results.xml
                     reporter: jest-junit
 
-           
+            - name: Upload Frontend JUnit XML
+              uses: actions/upload-artifact@v4
+              if: always()
+              with:
+                name: frontend-unit-test-report
+                path: ./bugtracker-frontend/test-results.xml
 
             
